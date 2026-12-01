@@ -1,4 +1,3 @@
--- CSE 412 Group 36 | Midterm Part 2: Synthetic Data Loading
 -- Designed for the exact schema.sql
 -- Run schema.sql ONCE before this script. Do not rerun schema.sql afterward:
 -- its DROP TABLE statements delete these records.
