@@ -1,33 +1,65 @@
 # CSE 412 Group 36 — Intel Chip Manufacturing Simulation Database
-An LLM agent that lets users ask plain English questions about Intel
-chip manufacturing simulation data, backed by a PostgreSQL database.
+
+A database application over Intel chip-manufacturing simulation data (DEVS). Users explore the simulation through a web dashboard and an LLM agent that answers natural-language questions, all backed by PostgreSQL.
 
 ## Demo Video
 [YouTube link here]
 
 ## What it does
-Users type natural language questions (example: "Which components have the
-highest average processing time?"). The LLM agent translates the
-question into SQL, runs it against PostgreSQL, and explains the result.
+Users can browse simulation experiments, components, variables, dataset files, and measurement observations through a dashboard, and ask natural-language questions through an LLM agent that translates them into SQL. PostgreSQL is the system of record; the app is the interface.
 
 ## Tech Stack
 - PostgreSQL (database)
-- Python (backend + agent)
-- [Gemini / OpenAI] API (LLM)
-- Streamlit (interface)
+- Python / Flask (backend API)
+- Gemini API (LLM agent)
+- HTML, CSS, JavaScript (frontend)
 
-## Setup
-1. Create the database:
-2. Install Python packages:
-3. Add your LLM API key (see below)
-4. Run the app:
+## Running the Application
 
-## Database
-- `schema.sql` — table definitions (Phase 1)
-- `insert_data.sql` — synthetic data (Phase 2)
-- `db_dump.sql` — full dump to recreate the database
+### Prerequisites
+- PostgreSQL installed and running
+- Python 3
+
+### 1. Set up the database
+Create the database and load the dump (schema + data in one file):
+```
+createdb chip_sim
+psql chip_sim -f database/db_dump.sql
+```
+
+### 2. Set up the backend
+From the project root:
+```
+python3 -m venv venv
+source venv/bin/activate        # Windows: venv\Scripts\activate
+pip install -r backend/requirements.txt
+```
+
+### 3. Configure the database connection
+Create a file named `.env` inside the `backend/` folder:
+```
+DB_NAME=chip_sim
+DB_USER=your_postgres_username
+DB_PASSWORD=your_password_if_any
+DB_HOST=
+DB_PORT=5432
+```
+Leave `DB_HOST` blank to use the local socket. Set `DB_PORT` to the port your PostgreSQL runs on (commonly 5432).
+
+### 4. Run the app
+```
+python backend/app.py
+```
+Then open http://localhost:8000 in your browser.
+
+## Project Structure
+- `backend/` — Flask API and database connection
+- `frontend/` — dashboard (HTML, CSS, JavaScript)
+- `agent/` — LLM agent
+- `database/` — schema, data, example queries, and database dump
+- `docs/` — user manual and final report
 
 ## Team
-- Mia — backend, database connection, SQL operations, DB dump, repo
-- Jackson — frontend, interface design
-- Aung Ko Ko — LLM agent integration, user manual, report, video
+- **Mia** — backend, database connection, SQL operations, database dump, GitHub repository
+- **Jackson** — frontend development, interface design, screenshots
+- **Aung Ko Ko** — LLM agent integration, user manual, final report, demo video
