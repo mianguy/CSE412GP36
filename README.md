@@ -31,6 +31,8 @@ DB_PORT=5432
 Leave `DB_HOST` blank to use the local socket. Set `DB_PORT` to whatever port your PostgreSQL runs on (commonly 5432).
 
 ### 4. Run the app
+```
 python backend/app.py
+```
 Then open http://localhost:8000 in your browser.
 
