@@ -1,6 +1,5 @@
 -- CSE 412 Group 36 | Midterm Part 2: Synthetic Data Loading
--- Designed for the exact schema.sql supplied by the group.
--- All values are synthetic demonstration data, NOT actual Intel production data.
+-- Designed for the exact schema.sql
 -- Run schema.sql ONCE before this script. Do not rerun schema.sql afterward:
 -- its DROP TABLE statements delete these records.
 -- This script is intended for a fresh, empty database and runs in one transaction.
