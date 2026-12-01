@@ -27,7 +27,7 @@ DROP TABLE IF EXISTS variable            CASCADE;
 
 -- ---------------------------------------------------------------------
 -- 1. VARIABLE
--- A measured quantity a component can expose (e.g. processingTime3,
+-- A measured quantity a component can expose (ex: processingTime3,
 -- ThruputA, q_step2). Standalone entity — no foreign keys.
 -- ---------------------------------------------------------------------
 CREATE TABLE variable (
@@ -48,7 +48,7 @@ CREATE TABLE variable (
 
 -- ---------------------------------------------------------------------
 -- 2. COMPONENT
--- A part of the DEVS simulation (e.g. a1, cd2, trl1). Standalone entity.
+-- A part of the DEVS simulation (ex: a1, cd2, trl1). Standalone entity.
 -- ---------------------------------------------------------------------
 CREATE TABLE component (
     component_id INTEGER PRIMARY KEY,           -- unique id for each component
@@ -69,7 +69,7 @@ CREATE TABLE component (
 -- ---------------------------------------------------------------------
 -- 3. EXPERIMENT
 -- One simulation run/configuration, identified by a config code
--- (e.g. '0-6-0-235'). Standalone entity.
+-- (ex: '0-6-0-235'). Standalone entity.
 -- ---------------------------------------------------------------------
 CREATE TABLE experiment (
     experiment_id INTEGER PRIMARY KEY,          -- unique id for each run
@@ -83,8 +83,6 @@ CREATE TABLE experiment (
 
 -- ---------------------------------------------------------------------
 -- 4. COMPONENT_VARIABLE  (junction / bridge table)
--- Resolves the many-to-many between COMPONENT and VARIABLE: which
--- variables each component exposes, plus their column order in the CSV.
 -- Composite primary key (component_id, variable_id).
 -- ---------------------------------------------------------------------
 CREATE TABLE component_variable (
@@ -102,7 +100,6 @@ CREATE TABLE component_variable (
 
 -- ---------------------------------------------------------------------
 -- 5. DATASET_FILE
--- A CSV output file produced by an experiment for a component.
 -- References EXPERIMENT ("produces") and COMPONENT ("measured in").
 -- ---------------------------------------------------------------------
 CREATE TABLE dataset_file (
@@ -144,7 +141,6 @@ CREATE TABLE observation (
 
 -- ---------------------------------------------------------------------
 -- OPTIONAL: indexes to speed up the SELECT queries in Part 3.
--- The observation table will be huge, so these help a lot. Safe to add.
 -- ---------------------------------------------------------------------
 CREATE INDEX idx_obs_file        ON observation (file_id);
 CREATE INDEX idx_obs_variable    ON observation (variable_id);
