@@ -1,6 +1,4 @@
--- =====================================================================
--- CSE 412 Group 36 — Intel Chip Manufacturing Simulation Database
--- Midterm Phase, Part 1: ER-to-Relational (DDL)
+-- Midterm Phase 2: ER-to-Relational (DDL)
 -- Author: Mia Nguyen
 -- Source: Phase 1 ER diagram
 --   Entities: Experiment, Component, Variable,
@@ -9,11 +7,8 @@
 -- NOTE ON RUN ORDER: tables with no foreign keys are created first,
 -- then the tables that reference them. The DROP block lets you re-run
 -- the whole script cleanly while you're still building.
--- =====================================================================
-
-
 -- ---------------------------------------------------------------------
--- RESET (optional): drop existing tables so the script can be re-run
+-- RESET (optional): drop existing tables so the script can be re run
 -- from scratch. Dropped in REVERSE dependency order.
 -- >>> Comment this block out once real data is loaded, or you'll wipe it.
 -- ---------------------------------------------------------------------
@@ -140,7 +135,7 @@ CREATE TABLE observation (
 
 
 -- ---------------------------------------------------------------------
--- OPTIONAL: indexes to speed up the SELECT queries in Part 3.
+-- OPTIONAL: indexes to speed up the SELECT queries in phase 3.
 -- ---------------------------------------------------------------------
 CREATE INDEX idx_obs_file        ON observation (file_id);
 CREATE INDEX idx_obs_variable    ON observation (variable_id);
