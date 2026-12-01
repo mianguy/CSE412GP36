@@ -51,6 +51,26 @@ Leave `DB_HOST` blank to use the local socket. Set `DB_PORT` to the port your Po
 python backend/app.py
 ```
 Then open http://localhost:8000 in your browser.
+## Troubleshooting
+
+**"database chip_sim does not exist" or connection errors**
+Your `.env` settings must match your local PostgreSQL. Check:
+- `DB_USER` — your PostgreSQL username. On Mac/Homebrew this is usually your computer username; find it by running `whoami`.
+- `DB_PORT` — the port your PostgreSQL runs on. Find it with:
+  ```
+  psql -c "SHOW port;"
+  ```
+  Put that number in `DB_PORT` (it's commonly 5432).
+- `DB_HOST` — leave blank to use the local socket (recommended).
+
+**"psql: command not found"**
+PostgreSQL isn't installed or isn't on your PATH. Install PostgreSQL first, then make sure it's running.
+
+**Port 8000 already in use**
+Something else is using port 8000. Either stop it, or change the port on the last line of `backend/app.py` (`app.run(debug=True, port=8000)`) to another number like 8001, and visit that port instead.
+
+**The dashboard loads but shows no data / says "LOCAL PREVIEW"**
+Make sure you loaded the database dump (Step 1) and that the backend server is running (`python backend/app.py`). The page must be opened through the backend at http://localhost:8000, not by double-clicking index.html.
 
 ## Project Structure
 - `backend/` — Flask API and database connection
