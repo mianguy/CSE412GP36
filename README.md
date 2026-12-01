@@ -1,33 +1,36 @@
-# CSE 412 Group 36 — Intel Chip Manufacturing Simulation Database
-An LLM agent that lets users ask plain English questions about Intel
-chip manufacturing simulation data, backed by a PostgreSQL database.
+## Running the Application
 
-## Demo Video
-[YouTube link here]
+### Prerequisites
+- PostgreSQL installed and running
+- Python 3
 
-## What it does
-Users type natural language questions (example: "Which components have the
-highest average processing time?"). The LLM agent translates the
-question into SQL, runs it against PostgreSQL, and explains the result.
+### 1. Set up the database
+Create the database and load the dump (schema + data in one file):
+```
+createdb chip_sim
+psql chip_sim -f database/db_dump.sql
+```
 
-## Tech Stack
-- PostgreSQL (database)
-- Python (backend + agent)
-- [Gemini / OpenAI] API (LLM)
-- Streamlit (interface)
+### 2. Set up the backend
+From the project root:
+```
+python3 -m venv venv
+source venv/bin/activate        # Windows: venv\Scripts\activate
+pip install -r backend/requirements.txt
+```
 
-## Setup
-1. Create the database:
-2. Install Python packages:
-3. Add your LLM API key (see below)
-4. Run the app:
+### 3. Configure the database connection
+Create a file named `.env` inside the `backend/` folder:
 
-## Database
-- `schema.sql` — table definitions (Phase 1)
-- `insert_data.sql` — synthetic data (Phase 2)
-- `db_dump.sql` — full dump to recreate the database
+DB_NAME=chip_sim
+DB_USER=your_postgres_username
+DB_PASSWORD=your_password_if_any
+DB_HOST=
+DB_PORT=5432
 
-## Team
-- Mia — backend, database connection, SQL operations, DB dump, repo
-- Jackson — frontend, interface design
-- Aung Ko Ko — LLM agent integration, user manual, report, video
+Leave `DB_HOST` blank to use the local socket. Set `DB_PORT` to whatever port your PostgreSQL runs on (commonly 5432).
+
+### 4. Run the app
+python backend/app.py
+Then open http://localhost:8000 in your browser.
+
