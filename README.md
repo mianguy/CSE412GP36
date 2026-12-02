@@ -33,6 +33,7 @@ From the project root:
 python3 -m venv venv
 source venv/bin/activate        # Windows: venv\Scripts\activate
 pip install -r backend/requirements.txt
+pip install -r agent/requirements.txt
 ```
 
 ### 3. Configure the database connection
@@ -51,6 +52,8 @@ Leave `DB_HOST` blank to use the local socket. Set `DB_PORT` to the port your Po
 python backend/app.py
 ```
 Then open http://localhost:8000 in your browser.
+For AI Assistant setup (Gemini API key and the read-only `chip_agent` account), see `docs/user_manual.md`.
+
 ## Troubleshooting
 
 **"database chip_sim does not exist" or connection errors**
