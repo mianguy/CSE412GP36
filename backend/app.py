@@ -22,6 +22,13 @@ from flask import Flask, jsonify, request, send_from_directory
 from flask_cors import CORS
 from db_connection import run_query
 
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from agent.service import ask_question
+
 # Folder that holds the frontend files (index.html, app.js, style.css).
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 FRONTEND_DIR = os.path.join(BASE_DIR, "..", "frontend")
@@ -167,6 +174,36 @@ def get_summaries():
     """)
     return jsonify(rows)
 
+# LLM Agent API
+@app.route("/api/ask", methods=["POST"])
+def ask_agent():
+    data = request.get_json(silent=True)
+
+    if not isinstance(data, dict):
+        return jsonify({"error": "Invalid request."}), 400
+
+    question = data.get("question", "")
+
+    if not isinstance(question, str) or not question.strip():
+        return jsonify({"error": "Please enter a question."}), 400
+
+    if len(question) > 1000:
+        return jsonify({"error": "Question is too long."}), 400
+
+    try:
+        result = ask_question(question)
+        return jsonify(result)
+
+    except ValueError:
+        return jsonify({
+            "error": "This question is not supported."
+        }), 400
+
+    except Exception:
+        app.logger.exception("Agent request failed")
+        return jsonify({
+            "error": "Unable to process the question."
+        }), 500
 
 if __name__ == "__main__":
     # Once running, visit http://localhost:8000 in your browser.
