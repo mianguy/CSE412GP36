@@ -55,6 +55,17 @@ Configure the database connection in `backend/.env` using your local PostgreSQL 
 
 Create a separate read-only PostgreSQL account named `chip_agent` for the AI Assistant. Grant this account permission to read the application tables without allowing insert, update, or delete operations.
 
+Run the following SQL to create the read-only account (choose your own password):
+
+```
+CREATE ROLE chip_agent WITH LOGIN PASSWORD 'choose_a_password';
+GRANT CONNECT ON DATABASE chip_sim TO chip_agent;
+GRANT USAGE ON SCHEMA public TO chip_agent;
+GRANT SELECT ON ALL TABLES IN SCHEMA public TO chip_agent;
+```
+
+Use this same password in the `AGENT_DB_PASSWORD` field of `agent/.env`.
+
 ### 3.4 AI Assistant Configuration
 
 Copy `agent/.env.example` to `agent/.env`.
