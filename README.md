@@ -3,7 +3,7 @@
 A database application over Intel chip-manufacturing simulation data (DEVS). Users explore the simulation through a web dashboard and an LLM agent that answers natural-language questions, all backed by PostgreSQL.
 
 ## Demo Video
-[YouTube link here]
+(https://youtu.be/sAKBlYHViok)
 
 ## What it does
 Users can browse simulation experiments, components, variables, dataset files, and measurement observations through a dashboard, and ask natural-language questions through an LLM agent that translates them into SQL. PostgreSQL is the system of record; the app is the interface.
